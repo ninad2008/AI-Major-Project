@@ -1,0 +1,51 @@
+services:
+  studylens:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: studylens
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      # Persistent SQLite & file storage inside the mounted /data volume
+      DATABASE_URL: "file:/data/studylens.db"
+      UPLOAD_STORAGE_DIR: "/data/uploads"
+      OUTPUTS_STORAGE_DIR: "/data/outputs"
+      # Authentication (generate AUTH_SECRET via: openssl rand -base64 32)
+      AUTH_SECRET: "${AUTH_SECRET:?Set AUTH_SECRET in .env or shell before running docker compose}"
+      AUTH_URL: "${AUTH_URL:-http://localhost:3000}"
+      AUTH_GOOGLE_ID: "${AUTH_GOOGLE_ID:-}"
+      AUTH_GOOGLE_SECRET: "${AUTH_GOOGLE_SECRET:-}"
+      # Gemini Multimodal AI (server-side only)
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
+      AI_MOCK_MODE: "${AI_MOCK_MODE:-false}"
+      AI_TIMEOUT_MS: "${AI_TIMEOUT_MS:-45000}"
+      AI_MAX_RETRIES: "${AI_MAX_RETRIES:-3}"
+      MAX_UPLOAD_SIZE_MB: "${MAX_UPLOAD_SIZE_MB:-20}"
+      # Optional Google Sheets automation sync
+      GOOGLE_SHEETS_SPREADSHEET_ID: "${GOOGLE_SHEETS_SPREADSHEET_ID:-}"
+      GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: "${GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON:-}"
+      GOOGLE_SHEETS_WEBHOOK_URL: "${GOOGLE_SHEETS_WEBHOOK_URL:-}"
+      # Optional demo user seeding
+      SEED_DEMO_USER: "${SEED_DEMO_USER:-false}"
+      # Structured logging & error monitoring
+      LOG_LEVEL: "${LOG_LEVEL:-info}"
+      LOG_FORMAT: "${LOG_FORMAT:-json}"
+      ERROR_WEBHOOK_URL: "${ERROR_WEBHOOK_URL:-}"
+    volumes:
+      - studylens_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+volumes:
+  studylens_data:
+    driver: local

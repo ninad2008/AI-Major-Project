@@ -1,0 +1,8 @@
+.next
+node_modules
+prisma/dev.db
+prisma/dev.db-journal
+storage
+outputs
+package-lock.json
+public/pdf.worker.min.mjs

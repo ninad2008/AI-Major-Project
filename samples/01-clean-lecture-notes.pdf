@@ -1,0 +1,117 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 8 0 R >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1280 >>
+stream
+BT
+/F2 15 Tf
+1 0 0 1 54 740 Tm
+(PHYS 204 - Lecture 7: Thermodynamics & Carnot Heat Engines) Tj
+/F1 10 Tf
+1 0 0 1 54 718 Tm
+(Instructor: Dr. Elena Vance  |  Date: October 14, 2026  |  Hall: Rutherford 110) Tj
+/F2 12 Tf
+1 0 0 1 54 684 Tm
+(1. First Law of Thermodynamics \(Conservation of Energy\)) Tj
+/F1 10.5 Tf
+1 0 0 1 54 664 Tm
+(The internal energy change of a closed system equals heat added minus work done by the system:) Tj
+/F2 10.5 Tf
+1 0 0 1 54 644 Tm
+(Formula: dU = Q - W   \(where Q is heat absorbed in Joules and W is mechanical work output\)) Tj
+/F1 10.5 Tf
+1 0 0 1 54 624 Tm
+(For an isothermal ideal-gas expansion at constant temperature T, dU = 0 so Q = W.) Tj
+/F2 12 Tf
+1 0 0 1 54 588 Tm
+(2. Second Law & Kelvin-Planck Statement) Tj
+/F1 10.5 Tf
+1 0 0 1 54 568 Tm
+(Definition \(Kelvin-Planck Statement\): No cyclic heat engine can convert 100% of absorbed thermal) Tj
+/F1 10.5 Tf
+1 0 0 1 54 552 Tm
+(energy from a single reservoir into mechanical work without rejecting waste heat to a cold sink.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 530 Tm
+(Definition \(Entropy\): A state function measuring energy dispersal, defined reversibly as dS = dQ_rev / T.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 512 Tm
+(For any isolated spontaneous process, total entropy never decreases: dS_universe >= 0.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Length 1177 >>
+stream
+BT
+/F2 14 Tf
+1 0 0 1 54 740 Tm
+(PHYS 204 - Lecture 7 \(Continued\): Carnot Cycle & Coursework) Tj
+/F2 12 Tf
+1 0 0 1 54 704 Tm
+(3. Reversible Carnot Engine Efficiency) Tj
+/F1 10.5 Tf
+1 0 0 1 54 684 Tm
+(A Carnot engine operates between a hot reservoir at absolute temperature T_h and a cold reservoir at T_c.) Tj
+/F2 10.5 Tf
+1 0 0 1 54 662 Tm
+(Maximum Theoretical Efficiency Formula: eta_max = 1 - \(T_c / T_h\)   \(temperatures strictly in Kelvin\).) Tj
+/F1 10.5 Tf
+1 0 0 1 54 640 Tm
+(Worked Example: If T_h = 600 K and T_c = 300 K, then eta_max = 1 - \(300 / 600\) = 0.50 \(50% efficiency\).) Tj
+/F1 10.5 Tf
+1 0 0 1 54 618 Tm
+(Important Exam Note: Real engines always achieve strictly lower efficiency due to friction and irreversible) Tj
+/F1 10.5 Tf
+1 0 0 1 54 602 Tm
+(heat transfer across finite temperature gradients.) Tj
+/F2 12 Tf
+1 0 0 1 54 564 Tm
+(4. Upcoming Action Items & Deadlines) Tj
+/F1 10.5 Tf
+1 0 0 1 54 544 Tm
+(- Problem Set 4 \(Carnot cycles & entropy calculations\) is due October 21, 2026 at 17:00 via Gradescope.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 524 Tm
+(- Midterm Exam 1 covers Lectures 1-7 and counts for 25% of the course grade \(Date: October 28, 2026\).) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Title (PHYS 204 Lecture 7: Thermodynamics & Carnot Heat Engines) /Author (Dr. Elena Vance) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000263 00000 n 
+0000000399 00000 n 
+0000000469 00000 n 
+0000000544 00000 n 
+0000001876 00000 n 
+0000003105 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+3218
+%%EOF

@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Warm Archival Paper & Ink Neutrals (Light Mode) */
+  --background: #faf9f6;
+  --foreground: #1b1e1f;
+
+  --card: #ffffff;
+  --card-foreground: #1b1e1f;
+
+  --popover: #ffffff;
+  --popover-foreground: #1b1e1f;
+
+  /* Primary: Deep Academic Teal (WCAG AAA contrast with white text) */
+  --primary: #1b5e63;
+  --primary-foreground: #f8fbfb;
+  --primary-subtle: #e7f2f2;
+  --primary-subtle-foreground: #14484c;
+
+  /* Secondary Warm Stone */
+  --secondary: #f2efe9;
+  --secondary-foreground: #272b2d;
+
+  --muted: #f3f0ea;
+  --muted-foreground: #54595c;
+
+  --accent: #ebe7de;
+  --accent-foreground: #1b1e1f;
+
+  /* Semantic Verification Palette */
+  --verified: #1b6b46;
+  --verified-foreground: #ffffff;
+  --verified-subtle: #e7f5ee;
+  --verified-subtle-foreground: #135034;
+
+  --warning: #9a5b06;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #fcf2e1;
+  --warning-subtle-foreground: #7a4604;
+
+  --destructive: #b4232a;
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: #fdecec;
+  --destructive-subtle-foreground: #8f1b21;
+
+  /* Paper Highlighter Accent for Source Citations */
+  --highlight: #fef08a;
+  --highlight-foreground: #3f3204;
+
+  --border: #e4e0d8;
+  --input: #dcd7cd;
+  --ring: #1b5e63;
+
+  --radius: 0.625rem;
+}
+
+.dark {
+  /* Quiet Ink-Slate Surfaces (Dark Mode) */
+  --background: #111415;
+  --foreground: #f1efe9;
+
+  --card: #171b1d;
+  --card-foreground: #f1efe9;
+
+  --popover: #1b2023;
+  --popover-foreground: #f1efe9;
+
+  /* Primary: Mineral Teal (WCAG AAA contrast with dark ink foreground) */
+  --primary: #52afb5;
+  --primary-foreground: #091618;
+  --primary-subtle: #152b2e;
+  --primary-subtle-foreground: #8ad3d8;
+
+  --secondary: #1f2528;
+  --secondary-foreground: #e8e6e0;
+
+  --muted: #1e2326;
+  --muted-foreground: #a2aaa6;
+
+  --accent: #252c30;
+  --accent-foreground: #f1efe9;
+
+  /* Semantic Verification Palette (Dark) */
+  --verified: #58c28d;
+  --verified-foreground: #091d13;
+  --verified-subtle: #122a1e;
+  --verified-subtle-foreground: #86dbb0;
+
+  --warning: #eab354;
+  --warning-foreground: #231703;
+  --warning-subtle: #2c210e;
+  --warning-subtle-foreground: #f4ca7d;
+
+  --destructive: #f0757b;
+  --destructive-foreground: #26090b;
+  --destructive-subtle: #311417;
+  --destructive-subtle-foreground: #f7a4a8;
+
+  --highlight: rgba(234, 179, 8, 0.28);
+  --highlight-foreground: #fef3c7;
+
+  --border: #282f33;
+  --input: #313a3f;
+  --ring: #52afb5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-primary-subtle-foreground: var(--primary-subtle-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-verified: var(--verified);
+  --color-verified-foreground: var(--verified-foreground);
+  --color-verified-subtle: var(--verified-subtle);
+  --color-verified-subtle-foreground: var(--verified-subtle-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-subtle-foreground: var(--warning-subtle-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground selection:bg-highlight selection:text-highlight-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  :focus-visible {
+    @apply outline-ring outline-2 outline-offset-2;
+  }
+}
+
+/* Editorial Typography Scale Utilities */
+.type-display {
+  @apply font-serif text-3xl leading-tight font-semibold tracking-tight sm:text-4xl;
+}
+
+.type-h1 {
+  @apply font-serif text-2xl leading-snug font-semibold tracking-tight sm:text-3xl;
+}
+
+.type-h2 {
+  @apply font-serif text-xl leading-snug font-semibold tracking-tight sm:text-2xl;
+}
+
+.type-h3 {
+  @apply font-sans text-lg leading-snug font-semibold tracking-tight;
+}
+
+.type-body {
+  @apply font-sans text-[0.9375rem] leading-relaxed;
+}
+
+.type-meta {
+  @apply text-muted-foreground font-sans text-[0.8125rem] leading-normal;
+}
+
+.type-citation {
+  @apply font-mono text-xs leading-none font-medium tracking-tight;
+}
